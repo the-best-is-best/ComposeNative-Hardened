@@ -4,7 +4,7 @@ plugins {
     id 'java-gradle-plugin'
 }
 group = 'local.composenative.hardened'
-version = '1.13.0-2-hardened.1'
+version = '1.13.0-2-hardened.2'
 repositories { mavenCentral() }
 
 def upstream = file('../upstream/compose-desktop-native')

@@ -89,6 +89,20 @@ def verify_bindings():
     print(len(blobs), "binding files matched upstream Git objects")
 
 
+REFERENCE_FILE = ROOT / "reference.lock.json"
+require(digest(REFERENCE_FILE) == "e064b2bdc7681ce6bf15b0a64647ae8cb29e50a5029a7a1925c90a33eed9a9d3",
+        "Changed historical reference lock")
+REFERENCE = json.loads(REFERENCE_FILE.read_text(encoding="utf-8"))
+
+
+def verify_expat(archive, commit):
+    with zipfile.ZipFile(archive) as z:
+        require(z.comment.decode() == commit, "Wrong Expat revision")
+        prefix = f"libexpat-{commit}/expat/"
+        for name in ("COPYING", "lib/xmlparse.c", "lib/xmltok.c", "lib/xmlrole.c"):
+            require(z.getinfo(prefix + name).file_size > 0, "Missing Expat input")
+
+
 def verify():
     for name, spec in LOCK["refs"].items():
         check_history(name, spec)
@@ -104,6 +118,7 @@ def verify():
     require("dependencies.skia=" + tag in props.splitlines(), "Skia pin drift")
     with zipfile.ZipFile(INPUTS / "skia-src.zip") as z:
         require(z.comment.decode() == sha, "Wrong Skia source revision")
+    verify_expat(INPUTS / "expat-r3.zip", LOCK["expat"]["commit"])
     verify_bindings()
     print("Source lock", digest(LOCKFILE))
 

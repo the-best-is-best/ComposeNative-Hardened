@@ -33,7 +33,7 @@ def smoke(variant):
 
 
 def main():
-    source = BUILD / "build-r1"
+    source = BUILD / f"build-r{LOCK['revision']}"
     record = json.loads((source / "review.json").read_text(encoding="utf-8"))
     require(record["held"] and record["lock"] == digest(LOCKFILE), "Source record mismatch")
     require(record["recipe"] == digest(ROOT / "tools/windows.py"), "Build script changed")
@@ -48,7 +48,7 @@ def main():
     require(len(matrix) == 6 and all(k["compiler"] == "2.4.20" and k["target"] == "mingw_x64"
                                    and k["abi"] == k["metadata"] == "2.4.0" for k in matrix.values()),
             "Unexpected KLIB set")
-    jar, = (ROOT / "bridge/build/libs").glob("*.jar")
+    jar, = (ROOT / "bridge/build/libs").glob("*-hardened.2.jar")
     with ZipFile(jar) as archive:
         classes = [name.split("/")[-1] for name in archive.namelist()]
         require("ProvisionWindowsRuntime.class" in classes and "WindowsSkiaDllKt.class" not in classes,

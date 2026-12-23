@@ -6,7 +6,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-from sources import LOCK, LOCKFILE, ROOT, digest, require
+from sources import REFERENCE as LOCK, REFERENCE_FILE as LOCKFILE, ROOT, digest, require
 
 
 def layout():

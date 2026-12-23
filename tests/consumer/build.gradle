@@ -2,7 +2,7 @@
 import groovy.json.JsonSlurper
 import java.security.MessageDigest
 
-def pin = new JsonSlurper().parse(file('../../sources.lock.json'))
+def pin = new JsonSlurper().parse(file('../../reference.lock.json'))
 repositories {
     maven {
         url = uri('../../build/repository')

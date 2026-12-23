@@ -8,19 +8,20 @@ from sources import ROOT, LOCK, LOCKFILE, digest, require, verify
 from windows import DLL, check_binary
 from stage import compare
 
-VERSION = "0.156.1-mingw.1-expat.2.11.0-r2"
-MODULE = "skiko-runtime"
-GROUP = "local.composenative.hardened"
+GROUP, MODULE, VERSION, CLASSIFIER = LOCK["coordinate"].split(":")
 ICU = "skia/out/Release-windows-x64/icudtl.dat"
 
 
 def stage_build():
     verify()
-    source = ROOT / "build/build-r1"
+    source = ROOT / f"build/build-r{LOCK['revision']}"
     record = json.loads((source / "review.json").read_text(encoding="utf-8"))
     require(record["scope"] == "local source build" and record["held"] is True, "Expected held source build")
     require(record["lock"] == digest(LOCKFILE) and record["recipe"] == digest(ROOT / "tools/windows.py"),
             "Build recipe or input lock changed")
+    require(record["coordinate"] == LOCK["coordinate"] and record["expat"] == LOCK["expat"],
+            "Runtime or Expat provenance changed")
+    require(record["files"]["SkXMLParser-patched.cpp"] == LOCK["patchedParser"], "XML adapter drift")
     require(record["toolchain"] == LOCK["toolchain"], "Toolchain drift")
     require(record["files"][ICU] == LOCK["expectedIcu"], "ICU pin mismatch")
     require(record["files"][str(DLL)] == LOCK["expectedDll"], "DLL pin mismatch")

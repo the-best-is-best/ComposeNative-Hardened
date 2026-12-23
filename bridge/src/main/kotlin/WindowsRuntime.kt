@@ -12,8 +12,8 @@ import java.nio.file.Files
 import java.nio.file.StandardCopyOption.REPLACE_EXISTING
 import java.security.MessageDigest
 
-private const val RUNTIME = "local.composenative.hardened:skiko-runtime:0.156.1-mingw.1-expat.2.11.0-r2"
-private const val DLL = "d3da983988e00634f97001821a10b18bfb8002039e79b2d9e5c39988c4f221f2"
+private const val RUNTIME = "local.composenative.hardened:skiko-runtime:0.156.1-mingw.1-expat.2.11.0-r3"
+private const val DLL = "d7a32c9c1479319aa9ee9f370405e5e475bdd1dd47e530736c7ddbdac61ee969"
 private const val ICU = "d1ebb55298e6f72e483224341c610da5153eb4035fb70dea33aa139b435784fa"
 
 private fun verified(file: File, expected: String): ByteArray {

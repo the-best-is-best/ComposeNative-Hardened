@@ -1,8 +1,8 @@
 {
-  "revision": 1,
+  "revision": 3,
   "channel": "local-review",
   "target": "windows-x64",
-  "coordinate": "local.composenative.hardened:skiko-runtime:0.156.1-mingw.1-expat.2.11.0-r1:windows-x64@dll",
+  "coordinate": "local.composenative.hardened:skiko-runtime:0.156.1-mingw.1-expat.2.11.0-r3:windows-x64@dll",
   "versions": {
     "compose": "1.13.0",
     "kotlin": "2.4.20",
@@ -62,7 +62,7 @@
     "skiko-NOTICE": "35dd077c24768b53625101cfcc0ad853ae7e2abc08bd2a111a0267760d1406d8"
   },
   "referenceManifest": "3c1c77511477cb13f69b7e63aad24d17c2c97a1158c9af8ef0a43f9fbcba351d",
-  "expectedDll": "d3da983988e00634f97001821a10b18bfb8002039e79b2d9e5c39988c4f221f2",
+  "expectedDll": "d7a32c9c1479319aa9ee9f370405e5e475bdd1dd47e530736c7ddbdac61ee969",
   "expectedIcu": "d1ebb55298e6f72e483224341c610da5153eb4035fb70dea33aa139b435784fa",
   "originalParser": "c843a2bf3a4ca127118d9a48dfb93a2842a7859fbd302be6af0beeb5b9a749ad",
   "patchedParser": "716935f77ed0939932a4495700cb66a53cff4a63df5addfd417c9ab48527a33f",
@@ -81,11 +81,6 @@
       "kind": "archive",
       "sha256": "b52bbdc80ae06de31db389987d9d308fe08d3a1cf3c2a9a3f7f68ba025b10c8f",
       "url": "https://github.com/JetBrains/skia/releases/download/m156-6416302ae5/Skia-m156-6416302ae5-windows-Release-x64.zip"
-    },
-    "expat.tar.xz": {
-      "kind": "archive",
-      "sha256": "61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa",
-      "url": "https://github.com/libexpat/libexpat/releases/download/R_2_11_0/expat-2.11.0.tar.xz"
     },
     "allocator.txt": {
       "kind": "notice",
@@ -131,10 +126,45 @@
       "kind": "vendor",
       "sha256": "0585641bac21889b452bd21678b9f10b0b00cccb7448499801be492f6c52dae0",
       "url": "https://maven.bitsycore.com/releases/com/bitsycore/skiko/skiko-mingwx64/0.156.1-mingw.1/skiko-mingwx64-0.156.1-mingw.1-windows-x64.dll"
+    },
+    "expat-r3.zip": {
+      "kind": "archive",
+      "sha256": "14bba320a52a6f284106eaad6612e348872836bd6694a78a2dd0c12ef4cf5d08",
+      "url": "https://codeload.github.com/libexpat/libexpat/zip/d2fde09e5503f8ff70750f92f37292be2748b15c"
     }
   },
   "patch": {
     "file": "patches/skia-m156-expat-salt.patch",
     "sha256": "095946ac274385f4ce3d86d5ee8d8d0c561fd7a8382e260390fd93952b28631b"
+  },
+  "expat": {
+    "version": "2.11.0",
+    "commit": "d2fde09e5503f8ff70750f92f37292be2748b15c",
+    "fixes": {
+      "CVE-2026-137951": {
+        "pull": 1534,
+        "merge": "e263ba0223b802e24d2541f6140f667cef505e86"
+      },
+      "CVE-2026-137992": {
+        "pull": 1537,
+        "merge": "ae1ada35c87169f48202ac37b007c27c92cc5a61"
+      },
+      "CVE-2026-139881": {
+        "pull": 1542,
+        "merge": "506dc1424afcfea4837f3b402aa9de0ce44e08b4"
+      },
+      "CVE-2026-141595": {
+        "pull": 1535,
+        "merge": "d6febd894fd9e1df62af203d16bd478f7e7e50b4"
+      },
+      "CVE-2026-141596": {
+        "pull": 1545,
+        "merge": "c878885fe8fbee8b63ab2d7068be70c83cd7f1b4"
+      },
+      "CVE-2026-154165": {
+        "pull": 1575,
+        "merge": "d2fde09e5503f8ff70750f92f37292be2748b15c"
+      }
+    }
   }
 }

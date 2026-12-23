@@ -30,8 +30,9 @@ def run(gradle):
             shutil.copyfile(sample / file, project / file)
         repo = project / "fixture"
         shutil.copytree(ROOT / "build/native-repository", repo)
-        dll, = repo.rglob("*.dll")
-        data, = repo.rglob("*.dat")
+        version = LOCK["coordinate"].split(":")[2]
+        dll, = repo.rglob(f"skiko-runtime-{version}-windows-x64.dll")
+        data, = repo.rglob(f"skiko-runtime-{version}-icu.dat")
         original = dll.read_bytes()
         output = project / "build/bin/mingwX64/debugTest"
         output.mkdir(parents=True)

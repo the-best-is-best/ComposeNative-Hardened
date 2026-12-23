@@ -10,12 +10,12 @@ import subprocess
 import tarfile
 import zipfile
 
-from sources import INPUTS, ROOT, LOCKFILE, LOCK, digest, require, verify
+from sources import INPUTS, ROOT, LOCKFILE, LOCK, REFERENCE, digest, require, verify
 from check_svg import check as check_svg
 
 SKIA = Path("skia-m156-6416302ae5")
 BRIDGE = Path("skiko-a2806950de0731a17849c7d472a0724b8d0a208a")
-EXPAT = Path("expat-2.11.0")
+EXPAT = Path("libexpat-" + LOCK["expat"]["commit"]) / "expat"
 DLL = Path("skiko-windows-x64.dll")
 ARCHIVES = [k for k, v in LOCK["inputs"].items() if v["kind"] == "archive"]
 NOTICES = [k for k, v in LOCK["inputs"].items() if v["kind"] == "notice"]
@@ -123,6 +123,8 @@ def notices(inputs, folder=Path("notices")):
                  *Path("skia").rglob("COPYING"), *Path("skia").rglob("LICENSE*")):
         shutil.copyfile(path, folder / "-".join(path.parts))
     (folder / "CHANGES.txt").write_text(
+        f"Expat source (unmodified): https://github.com/libexpat/libexpat/commit/{LOCK['expat']['commit']}\n"
+        "Includes upstream fixes " + ", ".join(LOCK["expat"]["fixes"]) + ".\n"
         "Private ComposeNative review build. Skia SkXMLParser.cpp modified to let Expat 2.11.0 "
         "generate the hash salt. Native bindings recompiled with MSVC.\n"
         "Wuffs v0.3 C library. Copyright 2017 The Wuffs Authors. Apache License 2.0.\n"
@@ -140,12 +142,12 @@ def check_reference(folder):
     for name, expected in record["files"].items():
         require(digest(folder / name) == expected, f"Reference mismatch: {name}")
     require(digest(folder / PATCHED) == LOCK["patchedParser"], "Reference adapter mismatch")
-    require(digest(folder / DLL) == LOCK["expectedDll"], "Reference DLL mismatch")
+    require(digest(folder / DLL) == REFERENCE["expectedDll"], "Reference DLL mismatch")
 
 
-def check_binary(folder):
+def check_binary(folder, pin=LOCK):
     candidate = folder / DLL
-    require(digest(candidate) == LOCK["expectedDll"], "Unexpected DLL, hold for independent review")
+    require(digest(candidate) == pin["expectedDll"], "Unexpected DLL, hold for independent review")
     verify_map((folder / "skiko.map").read_text(encoding="utf-8", errors="replace"))
     expected, old_imports = surface(INPUTS / "stock.dll")
     exports, imports = surface(candidate)
@@ -176,7 +178,7 @@ def main():
     reference = INPUTS / "reference"
     if args.action in ("verify", "stage"):
         check_reference(reference)
-        result = check_binary(reference)
+        result = check_binary(reference, REFERENCE)
         if args.action == "stage":
             from stage import stage
             stage(reference, result)
@@ -196,7 +198,7 @@ def main():
     build()
     result = check_binary(output)
     record = {"held": True, "scope": "local source build", "coordinate": LOCK["coordinate"],
-              "lock": digest(LOCKFILE), "toolchain": LOCK["toolchain"], "binary": result,
+              "expat": LOCK["expat"], "lock": digest(LOCKFILE), "toolchain": LOCK["toolchain"], "binary": result,
               "recipe": digest(Path(__file__).resolve()),
               "files": {p.as_posix(): digest(p) for p in (DLL, LIB, PATCHED, Path("skiko.map"), icu, *files)}}
     Path("review.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
