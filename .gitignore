@@ -2,6 +2,9 @@
 /inputs/
 /build/
 /tests/consumer/build/
+/bridge/build/
+/sample/build/
 .gradle/
+.kotlin/
 __pycache__/
 *.pyc

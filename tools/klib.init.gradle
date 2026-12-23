@@ -1,0 +1,32 @@
+// Collect selected resolved variants without recording cache paths or host information.
+import groovy.json.JsonOutput
+import java.security.MessageDigest
+import java.util.zip.ZipFile
+
+gradle.projectsEvaluated {
+    def app = gradle.rootProject
+    if (app.name != "NativeCanvas") return
+    app.tasks.register("recordNativeInputs") {
+        doLast {
+            def klibs = app.configurations.getByName("mingwX64CompileKlibraries")
+            def matrix = [:]
+            klibs.resolvedConfiguration.resolvedArtifacts.each { artifact ->
+                def id = artifact.moduleVersion.id
+                def name = id.name.replaceFirst(/-mingwx64$/, "")
+                if (name in ['desktop-native-window','ui','material3','skiko','ui-skiko','foundation']) {
+                    def properties = new Properties()
+                    new ZipFile(artifact.file).withCloseable { zip ->
+                        zip.getInputStream(zip.getEntry("default/manifest")).withCloseable { properties.load(it) }
+                    }
+                    matrix[id.toString()] = [
+                        compiler: properties.compiler_version, abi: properties.abi_version,
+                        metadata: properties.metadata_version, target: properties.native_targets,
+                        sha256: MessageDigest.getInstance("SHA-256").digest(artifact.file.bytes).encodeHex().toString()
+                    ]
+                }
+            }
+            if (matrix.size() < 4) throw new GradleException("Incomplete native dependency inventory")
+            app.file("build/native-inputs.json").text = JsonOutput.prettyPrint(JsonOutput.toJson(matrix.sort())) + "\n"
+        }
+    }
+}

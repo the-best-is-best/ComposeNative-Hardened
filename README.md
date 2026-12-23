@@ -1,9 +1,85 @@
 # ComposeNative Hardened
 
-Private maintenance workspace, Windows runtime revision 1. The first deliverable
-is an independent Skiko DLL classifier, its reproducible source recipe, and an
-offline consumer test. The Compose bridge and Kotlin bindings remain pinned
-upstreams. There is no replacement bridge or new KLIB in this revision.
+Windows x64 maintenance workspace for Compose Multiplatform 1.13.0.
+The maintained Gradle bridge and sample use **Kotlin 2.4.21**. The original
+Bitsycore catalog and published KLIBs retain their Kotlin 2.4.20 provenance.
+The desktop application runs as a native executable with Skiko and SDL.
+Gradle needs a build-time JDK.
+
+## Run the Windows sample
+
+Start at the repository root in a VS x64 Developer PowerShell. The source
+path does not require any private comparison bundle. Use Python 3.14,
+Git, MSVC 14.52.37025, SDK 10.0.26100.0, CMake 4.4.4, Ninja 1.13.2,
+Gradle 9.9.4 on JDK 21 and PowerShell 7.4 or later. Stop on any failed
+command. On a fresh checkout, fetch the locked public inputs, then build
+once into a new `build/build-r1` directory.
+
+~~~powershell
+python -B tools/sources.py --fetch-missing
+python -B tools/windows.py build
+~~~
+
+When that source build already exists, start here. Staging checks the
+source receipt, hashes, exports, link map and SVG behavior. The first Gradle
+build needs the plugin, dependencies, native toolchain and bundled fonts.
+Use `--offline` once the prerequisites are cached.
+
+~~~powershell
+python -B tools/stage_source.py
+gradle -p sample --max-workers=2 mingwX64Test
+gradle -p sample --max-workers=2 linkDebugExecutableMingwX64 linkReleaseExecutableMingwX64
+gradle -p sample --offline -I ../tools/klib.init.gradle recordNativeInputs
+python -B tests/check_provisioning.py
+~~~
+
+Run the sample manually from `sample/build/bin/mingwX64/releaseExecutable/NativeCanvas.exe`
+or run both visible checks on an unlocked Windows desktop with the pointer idle.
+The checks briefly position the sample on top, click its controls, send synthetic
+Arabic characters to its window and close it. Keep the sample unobscured.
+
+~~~powershell
+./tools/smoke_windows.ps1 -Variant debugExecutable
+./tools/smoke_windows.ps1 -Variant releaseExecutable
+python -B tools/record_windows.py
+~~~
+
+The final command refreshes [the review record](evidence/windows-x64.json).
+It checks hashes against the corresponding local outputs. Review generated
+changes before committing. Only the source, small patch, notices and sanitized
+evidence belong in Git. Keep binaries, private references, generated resources,
+screenshots, build logs and machine paths out of the repository.
+
+### What is integrated
+
+[The included bridge](bridge/build.gradle) compiles the pinned MIT plugin's
+actual sources, excluding its stock Windows provisioner. It carries the MIT
+notice and uses the local plugin ID `local.composenative.hardened.bridge`,
+version `1.13.0-2-hardened.1`. The bundled properties keep substitutions on
+the original port version. [WindowsRuntime.kt](bridge/src/main/kotlin/WindowsRuntime.kt)
+resolves only the source-built module
+`local.composenative.hardened:skiko-runtime:0.156.1-mingw.1-expat.2.11.0-r2`
+from the exclusive file repository in `build/native-repository/`.
+The DLL and ICU classifiers are `windows-x64@dll` and `icu@dat`. Both are
+hash-checked on provisioning for Debug, Release and debugTest. The ICU
+file comes from the pinned Windows Skia archive. No global Maven installation
+or plugin publication is needed.
+
+The [isolated negative checks](tests/check_provisioning.py) replace stale
+test sidecars and reject the stock DLL, wrong ICU and missing DLL. The
+[smoke harness](tools/smoke_windows.ps1) checks the loaded DLL and mapped ICU
+by full path and digest, checks for JVM modules at startup and after input,
+then records only portable evidence. The Native pixel test exercises the
+SVG-to-PNG path and verifies three colors. The executable checks also cover
+a mirrored layout, dark theme, 125% Compose density, window resize, Arabic
+input and normal shutdown. A manual Release image check showed joined Arabic
+text alongside Latin and Greek. The precise font fallback face, physical
+monitor DPI changes, IME behavior and complete ABI coverage remain open.
+
+The current source build reproduced the original DLL exactly. The static
+archive and linker map hashes differed from the initial comparison build.
+Each build has its own evidence. A second independently provisioned host,
+Linux, macOS, distribution and downstream applications remain outside this run.
 
 ## Sources and ownership
 
@@ -28,9 +104,9 @@ Skia, Expat and other native notices collected for this private build, a change
 notice and the exact patch. Original authors retain their rights. No separate
 distribution license for our work or redistribution approval has been granted.
 
-## Offline use
+## Historical revision 1 comparison only
 
-Run from this repository in a VS x64 Developer PowerShell. Python 3.14, Git,
+These optional checks require the original private comparison inputs. Python 3.14, Git,
 MSVC 14.52.37025, SDK 10.0.26100.0, CMake 4.4.4 and Ninja 1.13.2 match the
 reviewed environment. The Gradle probe uses Gradle 9.9.4 and a build-time JDK.
 The Windows deployment runs Kotlin/Native and Skia without a JVM.
@@ -59,7 +135,7 @@ The associated `review` ZIP and POM follow the
 The DLL is a runtime sidecar. Applications still need compatible bindings,
 SDL, `icudtl.dat` and their own resources. No files go to the user Maven cache.
 
-## Build from source
+## Source build details
 
 In a fresh Git workspace, `python -B tools/sources.py --fetch-missing` is the
 explicit network step for pinned public inputs. This does not recover private
@@ -72,7 +148,7 @@ python -B tools/windows.py build
 ~~~
 
 Each command needs a new output directory under `build/` (`prepare-r1`
-or `build-r1`). Preparation already ran in this workspace. Build does its
+or `build-r1`). Build does its
 own preparation and can run independently. Preserve prior evidence before
 a repeat. The source build compiles static Expat, applies the
 [small Skia adapter patch](patches/skia-m156-expat-salt.patch) and rebuilds
@@ -83,4 +159,4 @@ inside Skia as well as the old salt API. The program checks exact output
 identity, exports, imports and two SVG documents before writing a held
 review record. Investigate differences before revising a pin.
 
-See [verification](evidence/verification.json) and [roadmap](ROADMAP.md).
+See [historical verification](evidence/verification.json) and [roadmap](ROADMAP.md).

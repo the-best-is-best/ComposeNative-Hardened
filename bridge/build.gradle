@@ -1,0 +1,34 @@
+// Build the pinned MIT bridge directly. Replace only its Windows sidecar provisioner.
+plugins {
+    id 'org.jetbrains.kotlin.jvm' version '2.4.21'
+    id 'java-gradle-plugin'
+}
+group = 'local.composenative.hardened'
+version = '1.13.0-2-hardened.1'
+repositories { mavenCentral() }
+
+def upstream = file('../upstream/compose-desktop-native')
+def pluginSource = new File(upstream, 'gradle-plugin/compose-desktop-native-bridge/src/main/kotlin')
+if (!new File(pluginSource, 'com/bitsycore/compose/sdl/gradle/WindowsSkiaDll.kt').isFile()) {
+    throw new GradleException('Restore the pinned sources with tools/sources.py first.')
+}
+sourceSets.main.kotlin {
+    srcDir pluginSource
+    exclude '**/WindowsSkiaDll.kt'
+}
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+kotlin.compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+gradlePlugin {
+    plugins {
+        hardened {
+            id = 'local.composenative.hardened.bridge'
+            implementationClass = 'com.bitsycore.compose.sdl.gradle.ComposeDesktopNativeBridgePlugin'
+        }
+    }
+}
+tasks.named('processResources') {
+    from('../licenses/compose-MIT.md') { into 'META-INF' }
+}

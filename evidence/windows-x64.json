@@ -1,0 +1,144 @@
+{
+  "held": true,
+  "target": "Windows x64",
+  "inputLockSha256": "e064b2bdc7681ce6bf15b0a64647ae8cb29e50a5029a7a1925c90a33eed9a9d3",
+  "nativeToolchain": {
+    "python": "3.14",
+    "msvc": "14.52.37025",
+    "sdk": "10.0.26100.0",
+    "cmake": "4.4.4",
+    "ninja": "1.13.2"
+  },
+  "sourceBuild": {
+    "exports": 970,
+    "imports": [
+      "D3DCOMPILER_47.dll",
+      "KERNEL32.dll",
+      "OPENGL32.dll",
+      "USER32.dll",
+      "WINMM.dll",
+      "d3d12.dll"
+    ],
+    "sha256": "d3da983988e00634f97001821a10b18bfb8002039e79b2d9e5c39988c4f221f2"
+  },
+  "nativeFiles": {
+    "SkXMLParser-patched.cpp": "716935f77ed0939932a4495700cb66a53cff4a63df5addfd417c9ab48527a33f",
+    "skiko.map": "8824d4afb07dc74693786cbeffae0ab1758c7041bf466a1a37a8545ca02779e9",
+    "exp/libexpatMT.lib": "a8077993977d9257474c554ede84ca538b462e7eee46cb558d76142000d190a9"
+  },
+  "runtime": "local.composenative.hardened:skiko-runtime:0.156.1-mingw.1-expat.2.11.0-r2",
+  "bridgeJarSha256": "8dfe64af11d61bba3edf3a4852bb397970a315d1520ed0f88f875e34392dc5a6",
+  "compose": "1.13.0",
+  "maintainedKotlin": "2.4.21",
+  "upstreamKlibs": {
+    "com.bitsycore.compose.foundation:foundation-mingwx64:1.13.0-2": {
+      "compiler": "2.4.20",
+      "abi": "2.4.0",
+      "metadata": "2.4.0",
+      "target": "mingw_x64",
+      "sha256": "34f0cb4dcd14479a9cbc44e8ed3ca80fef726fd7c4a727b3518d89576cba9cd7"
+    },
+    "com.bitsycore.compose.material3:material3-mingwx64:1.13.0-2": {
+      "compiler": "2.4.20",
+      "abi": "2.4.0",
+      "metadata": "2.4.0",
+      "target": "mingw_x64",
+      "sha256": "c498a6ae98eac268bcbcbc471cfd3c1fcec0c628ce39d5272e9ef6b34e4931b7"
+    },
+    "com.bitsycore.compose.ui:ui-mingwx64:1.13.0-2": {
+      "compiler": "2.4.20",
+      "abi": "2.4.0",
+      "metadata": "2.4.0",
+      "target": "mingw_x64",
+      "sha256": "51b0a2df1a9cc7cafa80252ef3c1b030eeb739011a306c7170099813be7608a7"
+    },
+    "com.bitsycore.compose.ui:ui-skiko-mingwx64:1.13.0-2": {
+      "compiler": "2.4.20",
+      "abi": "2.4.0",
+      "metadata": "2.4.0",
+      "target": "mingw_x64",
+      "sha256": "0721f89bb79eb4a94e2bde8b79affc74d37a59a2a061431c350548e63b459c3e"
+    },
+    "com.bitsycore.compose:desktop-native-window-mingwx64:1.13.0-2": {
+      "compiler": "2.4.20",
+      "abi": "2.4.0",
+      "metadata": "2.4.0",
+      "target": "mingw_x64",
+      "sha256": "970c8aab3ea80e6e68c146152e0203dedc1353fa37c5c51f21b95b3ef6352ffb"
+    },
+    "com.bitsycore.skiko:skiko-mingwx64:0.156.1-mingw.1": {
+      "compiler": "2.4.20",
+      "abi": "2.4.0",
+      "metadata": "2.4.0",
+      "target": "mingw_x64",
+      "sha256": "1de8145b65a6c5c0b83637759e5a2a007ed72a472cd08075a6a367b35932acfd"
+    }
+  },
+  "nativePixelTest": {
+    "passed": 1,
+    "testExeSha256": "d6cddaa6fe5cc7e048cf070bf5d80076b3d598cbecb65bbc12992b96d8e3aa12"
+  },
+  "applications": {
+    "debugExecutable": {
+      "executableSha256": "7198813c535ce34534c1cd39d415517d9fcd74903e7f5c42e38bc2c36f93a24d",
+      "dataKresSha256": "ab7051a2609b65d2a680d9e41a2490dcd82340fd3998f6f2d4c8846b0e9322d7",
+      "loadedDll": "d3da983988e00634f97001821a10b18bfb8002039e79b2d9e5c39988c4f221f2",
+      "mappedIcu": "d1ebb55298e6f72e483224341c610da5153eb4035fb70dea33aa139b435784fa",
+      "jvmModulesObserved": false,
+      "rtlActionX": [
+        71,
+        763
+      ],
+      "exitCode": 0,
+      "drawSizes": {
+        "initialDraw": [
+          840,
+          620
+        ],
+        "beforeResize": [
+          840,
+          620
+        ],
+        "afterResize": [
+          892,
+          663
+        ],
+        "finalDraw": [
+          892,
+          663
+        ]
+      }
+    },
+    "releaseExecutable": {
+      "executableSha256": "a0369d18cc7dd0dac3247a65cf2ee02ee268042fc8e568e8590c4563a791f873",
+      "dataKresSha256": "ab7051a2609b65d2a680d9e41a2490dcd82340fd3998f6f2d4c8846b0e9322d7",
+      "loadedDll": "d3da983988e00634f97001821a10b18bfb8002039e79b2d9e5c39988c4f221f2",
+      "mappedIcu": "d1ebb55298e6f72e483224341c610da5153eb4035fb70dea33aa139b435784fa",
+      "jvmModulesObserved": false,
+      "rtlActionX": [
+        71,
+        763
+      ],
+      "exitCode": 0,
+      "drawSizes": {
+        "initialDraw": [
+          840,
+          620
+        ],
+        "beforeResize": [
+          840,
+          620
+        ],
+        "afterResize": [
+          892,
+          663
+        ],
+        "finalDraw": [
+          892,
+          663
+        ]
+      }
+    }
+  },
+  "scope": "Separate real client processes. Hashes identify these runs. No distribution approval."
+}
