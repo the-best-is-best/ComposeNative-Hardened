@@ -1,0 +1,70 @@
+{
+  "held": true,
+  "revision": 1,
+  "target": "Windows x64",
+  "origin": "Reused pre-existing private Step 15 build. No new DLL link in this workspace.",
+  "sourceLock": "e064b2bdc7681ce6bf15b0a64647ae8cb29e50a5029a7a1925c90a33eed9a9d3",
+  "upstreamCommitCounts": {
+    "compose-desktop-native": 1252,
+    "skiko": 1323
+  },
+  "verifiedBindingFiles": 96,
+  "verifiedInputs": 13,
+  "referenceManifest": "3c1c77511477cb13f69b7e63aad24d17c2c97a1158c9af8ef0a43f9fbcba351d",
+  "patchResult": "716935f77ed0939932a4495700cb66a53cff4a63df5addfd417c9ab48527a33f",
+  "icu": "d1ebb55298e6f72e483224341c610da5153eb4035fb70dea33aa139b435784fa",
+  "reviewedBinary": {
+    "exports": 970,
+    "imports": [
+      "D3DCOMPILER_47.dll",
+      "KERNEL32.dll",
+      "OPENGL32.dll",
+      "USER32.dll",
+      "WINMM.dll",
+      "d3d12.dll"
+    ],
+    "sha256": "d3da983988e00634f97001821a10b18bfb8002039e79b2d9e5c39988c4f221f2"
+  },
+  "svg": [
+    "UTF-8 23x17",
+    "UTF-16 23x17"
+  ],
+  "unittestPassed": 4,
+  "consumer": {
+    "tool": "Gradle 9.9.4 offline, one worker",
+    "scope": "Explicit classifier probe only",
+    "outputs": {
+      "debugTest": "d3da983988e00634f97001821a10b18bfb8002039e79b2d9e5c39988c4f221f2",
+      "debugExecutable": "d3da983988e00634f97001821a10b18bfb8002039e79b2d9e5c39988c4f221f2",
+      "releaseExecutable": "d3da983988e00634f97001821a10b18bfb8002039e79b2d9e5c39988c4f221f2"
+    }
+  },
+  "files": {
+    "licenses/compose-MIT.md": "86d39e2da6c49c2e5b69331136772585cb39a4687b65fa947106cef389308fa3",
+    "licenses/skiko-LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "licenses/skiko-NOTICE": "35dd077c24768b53625101cfcc0ad853ae7e2abc08bd2a111a0267760d1406d8",
+    "patches/skia-m156-expat-salt.patch": "095946ac274385f4ce3d86d5ee8d8d0c561fd7a8382e260390fd93952b28631b",
+    "tests/consumer/build.gradle": "1e39a7fc3155a7cf097b2c328e804a0a16071e0b80d66b19f77eea39d58475d4",
+    "tests/consumer/settings.gradle": "c715c95104fd1b85e4f092f2757db0ec9989846daf495bd13aa93bb4a7084957",
+    "tests/test_foundation.py": "0ee0d91347143a0ae1b68c57f394993553f81a9b43dda2fac0a159fe8e07a442",
+    "tools/check_svg.py": "0ae877a197f02f12f5036283bb8a2b73395dc2bdfe27c697b2536f4863505c16",
+    "tools/sources.py": "68aadd3c3a16c21c89fd3ee675430c35966566e4ae96e9ec42c3fd1abe9f69f3",
+    "tools/stage.py": "e41708abdc6edc1dea7495a9bca57333e66b4a45d927e4d3e72ae2ac0656ce3c",
+    "tools/windows.py": "7b7e10cc2e55aa9a3d6c569bc02851f056a9755afe66aca7229ee71d17c2ead4"
+  },
+  "localRepository": {
+    "skiko-runtime-0.156.1-mingw.1-expat.2.11.0-r1-review.zip": "7451db2cd314b49bcdfb7d4646f93eba708502bab6171630ca7ac15fd957860a",
+    "skiko-runtime-0.156.1-mingw.1-expat.2.11.0-r1-review.zip.sha256": "5de43cc8248a17a07bb64b0ef64f27cb778c2232cf81ca5ee5b6ad127656236d",
+    "skiko-runtime-0.156.1-mingw.1-expat.2.11.0-r1-windows-x64.dll": "d3da983988e00634f97001821a10b18bfb8002039e79b2d9e5c39988c4f221f2",
+    "skiko-runtime-0.156.1-mingw.1-expat.2.11.0-r1-windows-x64.dll.sha256": "bc5922ee83b124d23ca21ee3e0927cc3f17d0d51e246b4f284a05a6d5bd8ef3e",
+    "skiko-runtime-0.156.1-mingw.1-expat.2.11.0-r1.pom": "e3d37c2ff11d3581f45f8ed47fe431e9eff007af4237d673ebc3f3230a9fdab2",
+    "skiko-runtime-0.156.1-mingw.1-expat.2.11.0-r1.pom.sha256": "9b735217cb10dc8132ef0aff2d2d4f9c78362745f573e1b6480daab7bc76f480"
+  },
+  "unverified": [
+    "Clean build in this workspace",
+    "Bridge and KLIB compatibility",
+    "Standalone Compose application",
+    "Linux and macOS",
+    "Redistribution and release eligibility"
+  ]
+}

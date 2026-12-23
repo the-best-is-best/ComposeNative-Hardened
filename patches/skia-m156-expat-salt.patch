@@ -1,0 +1,44 @@
+--- a/src/xml/SkXMLParser.cpp
++++ b/src/xml/SkXMLParser.cpp
+@@ -63,25 +63,6 @@
+ 
+ namespace {
+ 
+-// Return a random number based on the clock to be consistent
+-// across platforms yet hard to guess and not leaking information.
+-static uint32_t get_hash_salt() {
+-    static const uint32_t s_salt = []() {
+-        double nsecs = SkTime::GetNSecs();
+-        uint64_t timeVal = sk_bit_cast<uint64_t>(nsecs);
+-        uint32_t seed = static_cast<uint32_t>(timeVal ^ timeVal >> 32);
+-
+-        SkRandom rand(seed);
+-        uint32_t salt = rand.nextU();
+-        while (salt == 0) [[unlikely]] {
+-            // Expat hash seed must be non-zero or the default cPRNG will be used.
+-            salt = rand.nextU();
+-        }
+-        return salt;
+-    }();
+-    return s_salt;
+-}
+-
+ const XML_Memory_Handling_Suite sk_XML_alloc = {
+     sk_malloc_throw,
+     sk_realloc_throw,
+@@ -170,14 +151,7 @@
+         return false;
+     }
+ 
+-    // Expat calls to rand_s if no salt is set, which is not allowed on Windows.
+-    // https://crbug.com/40088338
+-    // Setting the salt helps prevent DOS with a known hash sequence. Generating a
+-    // random salt once per process oursevles ensures the salt is non-deterministic
+-    // and unguessable, while preventing calls to rand_s inside sandboxed processes
+-    // on Windows.
+-    XML_SetHashSalt(ctx.fXMLParser, get_hash_salt());
+-
++    // PrintCare modification: use Expat 2.11.0 automatic 16-byte salt.
+     XML_SetUserData(ctx.fXMLParser, &ctx);
+     XML_SetElementHandler(ctx.fXMLParser, start_element_handler, end_element_handler);
+     XML_SetCharacterDataHandler(ctx.fXMLParser, text_handler);

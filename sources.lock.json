@@ -1,0 +1,140 @@
+{
+  "revision": 1,
+  "channel": "local-review",
+  "target": "windows-x64",
+  "coordinate": "local.composenative.hardened:skiko-runtime:0.156.1-mingw.1-expat.2.11.0-r1:windows-x64@dll",
+  "versions": {
+    "compose": "1.13.0",
+    "kotlin": "2.4.20",
+    "skiko": "0.156.1",
+    "skikoMingw": "0.156.1-mingw.1"
+  },
+  "refs": {
+    "compose-desktop-native": {
+      "origin": "https://github.com/bitsycore/compose-desktop-native.git",
+      "tag": "v1.13.0-2",
+      "commit": "16b6dbe34c7b65715101ef3908511776562dc48b",
+      "sparse": [
+        "gradle-plugin/compose-desktop-native-bridge",
+        "gradle"
+      ],
+      "licenses": {
+        "LICENSE.md": "compose-MIT.md"
+      }
+    },
+    "skiko": {
+      "origin": "https://github.com/bitsycore/skiko.git",
+      "tag": "v0.156.1-mingw.1",
+      "commit": "a2806950de0731a17849c7d472a0724b8d0a208a",
+      "sparse": [
+        "skiko/buildSrc/src/main/kotlin/org/jetbrains/skiko/build/configuration"
+      ],
+      "licenses": {
+        "LICENSE": "skiko-LICENSE",
+        "NOTICE": "skiko-NOTICE"
+      }
+    }
+  },
+  "upstreamTags": {
+    "https://github.com/JetBrains/compose-multiplatform.git": [
+      "v1.13.0",
+      "194f46f6e01532c2508ac4c48ce15ea421997dee"
+    ],
+    "https://github.com/JetBrains/compose-multiplatform-core.git": [
+      "v1.13.0",
+      "81dc27113bb08670ce8db88a70bdb2bff2328c06"
+    ],
+    "https://github.com/JetBrains/skia.git": [
+      "m156-6416302ae5",
+      "6416302ae5e66d164eb51100efb06c9eee332b99"
+    ]
+  },
+  "toolchain": {
+    "python": "3.14",
+    "msvc": "14.52.37025",
+    "sdk": "10.0.26100.0",
+    "cmake": "4.4.4",
+    "ninja": "1.13.2"
+  },
+  "licenses": {
+    "compose-MIT.md": "86d39e2da6c49c2e5b69331136772585cb39a4687b65fa947106cef389308fa3",
+    "skiko-LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "skiko-NOTICE": "35dd077c24768b53625101cfcc0ad853ae7e2abc08bd2a111a0267760d1406d8"
+  },
+  "referenceManifest": "3c1c77511477cb13f69b7e63aad24d17c2c97a1158c9af8ef0a43f9fbcba351d",
+  "expectedDll": "d3da983988e00634f97001821a10b18bfb8002039e79b2d9e5c39988c4f221f2",
+  "expectedIcu": "d1ebb55298e6f72e483224341c610da5153eb4035fb70dea33aa139b435784fa",
+  "originalParser": "c843a2bf3a4ca127118d9a48dfb93a2842a7859fbd302be6af0beeb5b9a749ad",
+  "patchedParser": "716935f77ed0939932a4495700cb66a53cff4a63df5addfd417c9ab48527a33f",
+  "inputs": {
+    "skiko.zip": {
+      "kind": "archive",
+      "sha256": "bc0ae51a9e2f27bec4ca1878834cba86ac4b6380546cef0925204b22af78133e",
+      "url": "https://codeload.github.com/bitsycore/skiko/zip/a2806950de0731a17849c7d472a0724b8d0a208a"
+    },
+    "skia-src.zip": {
+      "kind": "archive",
+      "sha256": "022837652183b807c7ac224f3d53c03f1d5a999b1ff0e96a641d9776741b9f33",
+      "url": "https://codeload.github.com/JetBrains/skia/zip/refs/tags/m156-6416302ae5"
+    },
+    "Skia-m156-6416302ae5-windows-Release-x64.zip": {
+      "kind": "archive",
+      "sha256": "b52bbdc80ae06de31db389987d9d308fe08d3a1cf3c2a9a3f7f68ba025b10c8f",
+      "url": "https://github.com/JetBrains/skia/releases/download/m156-6416302ae5/Skia-m156-6416302ae5-windows-Release-x64.zip"
+    },
+    "expat.tar.xz": {
+      "kind": "archive",
+      "sha256": "61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa",
+      "url": "https://github.com/libexpat/libexpat/releases/download/R_2_11_0/expat-2.11.0.tar.xz"
+    },
+    "allocator.txt": {
+      "kind": "notice",
+      "sha256": "368cca1106be99d39ecd32a38d8305585d802a475effb66380b91ffc9bcf709b",
+      "url": "https://chromium.googlesource.com/chromium/src/+/refs/heads/main/LICENSE?format=TEXT"
+    },
+    "d3d12.txt": {
+      "kind": "notice",
+      "sha256": "e078ee4f8c5ed0673f4d93b5318557eb8b4e0d7dbccef2ab45c763c7693f0f37",
+      "url": "https://raw.githubusercontent.com/GPUOpen-LibrariesAndSDKs/D3D12MemoryAllocator/169895d529dfce00390a20e69c2f516066fe7a3b/LICENSE.txt"
+    },
+    "icu.txt": {
+      "kind": "notice",
+      "sha256": "e55522d81edc687a341a4411e0776e54ca654e90147f354a90458aaced4116af",
+      "url": "https://chromium.googlesource.com/chromium/deps/icu/+/d578f2e8b7bd5938e21cfb6bf15c079e0aa5b738/LICENSE?format=TEXT"
+    },
+    "LICENSE.md": {
+      "kind": "notice",
+      "sha256": "96f5b328adbb78eeaaec6980d73fd558cb1e4d62560ed615646bc3cf5e532430",
+      "url": "https://chromium.googlesource.com/chromium/deps/libjpeg_turbo/+/e14cbfaa85529d47f9f55b0f104a579c1061f9ad/LICENSE.md?format=TEXT"
+    },
+    "README.ijg": {
+      "kind": "notice",
+      "sha256": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6",
+      "url": "https://chromium.googlesource.com/chromium/deps/libjpeg_turbo/+/e14cbfaa85529d47f9f55b0f104a579c1061f9ad/README.ijg?format=TEXT"
+    },
+    "vma.txt": {
+      "kind": "notice",
+      "sha256": "52df2c03d6cfc9ffec13c9d3626c530fc9ce0cbe41d5ea3d10cd46edeb1aeb38",
+      "url": "https://raw.githubusercontent.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator/eb744ea7a2b17040121b4bbb4d6f9e8a77e3cae7/LICENSE.txt"
+    },
+    "spirv-cross.txt": {
+      "kind": "notice",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "url": "https://raw.githubusercontent.com/KhronosGroup/SPIRV-Cross/b8fcf307f1f347089e3c46eb4451d27f32ebc8d3/LICENSE"
+    },
+    "spirv-headers.txt": {
+      "kind": "notice",
+      "sha256": "ea43b1de38a6f90c488800d66dec1ed671e68cda530266bc96951fb5b6307613",
+      "url": "https://raw.githubusercontent.com/KhronosGroup/SPIRV-Headers/cb42dec3830d3ac67fa449ecdc0c0f73d5e74498/LICENSE"
+    },
+    "stock.dll": {
+      "kind": "vendor",
+      "sha256": "0585641bac21889b452bd21678b9f10b0b00cccb7448499801be492f6c52dae0",
+      "url": "https://maven.bitsycore.com/releases/com/bitsycore/skiko/skiko-mingwx64/0.156.1-mingw.1/skiko-mingwx64-0.156.1-mingw.1-windows-x64.dll"
+    }
+  },
+  "patch": {
+    "file": "patches/skia-m156-expat-salt.patch",
+    "sha256": "095946ac274385f4ce3d86d5ee8d8d0c561fd7a8382e260390fd93952b28631b"
+  }
+}

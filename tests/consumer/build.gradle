@@ -1,0 +1,37 @@
+// Dependency-resolution probe only. It never applies or overrides the upstream bridge.
+import groovy.json.JsonSlurper
+import java.security.MessageDigest
+
+def pin = new JsonSlurper().parse(file('../../sources.lock.json'))
+repositories {
+    maven {
+        url = uri('../../build/repository')
+        content { includeGroup('local.composenative.hardened') }
+    }
+}
+
+def outputs = ['debugExecutable', 'releaseExecutable', 'debugTest']
+def checks = outputs.collect { output ->
+    def dll = configurations.create(output + 'RuntimeDll') {
+        canBeConsumed = false
+        canBeResolved = true
+        transitive = false
+    }
+    dependencies.add(dll.name, pin.coordinate)
+    tasks.register("check" + output.capitalize()) {
+        inputs.files(dll)
+        def expected = pin.expectedDll
+        def target = layout.buildDirectory.file("probe/$output/skiko-windows-x64.dll")
+        doLast {
+            def bytes = dll.singleFile.bytes
+            def actual = MessageDigest.getInstance('SHA-256').digest(bytes).encodeHex().toString()
+            if (actual != expected) throw new GradleException("DLL mismatch for $output")
+            def staged = target.get().asFile
+            staged.parentFile.mkdirs()
+            staged.bytes = bytes
+            if (!Arrays.equals(staged.bytes, bytes)) throw new GradleException("Staging mismatch")
+            logger.lifecycle("$output staged $actual")
+        }
+    }
+}
+tasks.register('verifyRuntime') { dependsOn(checks) }
